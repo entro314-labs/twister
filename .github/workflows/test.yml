@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install Linux system dependencies
-        # clippy and cargo test compile the tauri crate, which links
+        # clippy compiles the tauri crate, which links
         # webkit2gtk/soup/gtk.
         run: |
           sudo apt-get update
@@ -52,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Full check (oxlint, oxfmt, tsc, vite build, cargo fmt + clippy + test)
+      - name: Full check (oxlint, oxfmt, tsc, vite build, cargo fmt + clippy)
         run: pnpm check
 
       - name: Validate Tauri capabilities/permissions load

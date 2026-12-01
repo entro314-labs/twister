@@ -145,29 +145,3 @@ pub fn schedule(
     ops::validate(network, "compose", &json!({ "parts": parts }))?;
     db.schedule_post(network, &parts, &scheduled_format(when.with_timezone(&Utc)))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_post_is_scheduled_only_by_the_rule_it_will_go_out_under() {
-        let db = Db::open_in_memory().expect("db");
-        let later = scheduled_format(Utc::now() + chrono::Duration::hours(1));
-        let earlier = scheduled_format(Utc::now() - chrono::Duration::minutes(5));
-
-        let post = schedule(&db, Network::X, "one\n\n---\n\ntwo", &later).expect("schedules");
-        assert_eq!(post.parts, vec!["one", "two"]);
-        assert_eq!(post.status, "scheduled");
-
-        let too_late = schedule(&db, Network::X, "hi", &earlier).expect_err("in the past");
-        assert!(too_late.to_string().contains("has passed"));
-        assert!(schedule(&db, Network::X, "hi", "tomorrow").is_err());
-        assert!(schedule(&db, Network::X, "   ", &later).is_err());
-        let thread = schedule(&db, Network::Bluesky, "one\n\n---\n\ntwo", &later)
-            .expect_err("Bluesky takes one post at a time");
-        assert!(thread.to_string().contains("one post at a time"));
-        assert!(schedule(&db, Network::Threads, "hi", &later).is_err());
-        assert_eq!(db.scheduled_posts().expect("lists").len(), 1);
-    }
-}

@@ -236,6 +236,10 @@ All notable changes to Twister are documented here. The format follows
 - Bookmarks follows X to `/i/history`.
 - *The bird* became *Twitter*; an old settings file still reads.
 
+### Removed
+
+- Automated test suite (Rust unit tests), test tooling and the test step in CI.
+
 ### Earlier in this cycle
 
 - **Three niceties.** *Hide the floating drawers* (Grok and Messages in the

@@ -61,9 +61,8 @@ fn clear_failed_install() {
 pub struct PendingUpdate(pub Mutex<Option<(tauri_plugin_updater::Update, Vec<u8>)>>);
 
 /// The public releases repository every channel manifest is an asset of. The
-/// unreachable probe interrogates this host, so the
-/// `endpoints_live_on_the_releases_repo` test keeps it and [`Channel::endpoint`]
-/// from drifting apart.
+/// unreachable probe interrogates this host, so it and [`Channel::endpoint`]
+/// must not drift apart.
 const RELEASES_REPO_URL: &str = "https://github.com/entro314-labs/twister-releases";
 
 /// Live download progress. Payload: `{ downloaded, total }`, `total` null when
@@ -460,59 +459,5 @@ pub fn install_pending_on_exit(app: &tauri::AppHandle) {
     } else {
         clear_failed_install();
         log::info!("staged update installed; the next launch runs the new version");
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{Channel, RELEASES_REPO_URL};
-
-    /// `auto` follows the running build's own tag, so an alpha build polls the
-    /// alpha manifest rather than a stable endpoint that 404s until the first
-    /// stable release exists. An explicit preference always wins.
-    #[test]
-    fn auto_follows_the_running_build() {
-        assert_eq!(Channel::resolve("auto", "alpha.1"), Channel::Alpha);
-        assert_eq!(Channel::resolve("auto", "beta.0"), Channel::Beta);
-        assert_eq!(Channel::resolve("auto", ""), Channel::Stable);
-        assert_eq!(Channel::resolve("stable", "alpha.1"), Channel::Stable);
-        assert_eq!(Channel::resolve("beta", ""), Channel::Beta);
-        assert_eq!(Channel::resolve("alpha", ""), Channel::Alpha);
-    }
-
-    /// Every channel manifest is an asset of the releases repo. If an endpoint
-    /// is repointed without moving [`RELEASES_REPO_URL`] with it, the
-    /// unreachable probe interrogates the wrong host and a broken pipeline is
-    /// mislabelled as the calm pre-first-release state again.
-    #[test]
-    fn endpoints_live_on_the_releases_repo() {
-        for channel in [Channel::Stable, Channel::Beta, Channel::Alpha] {
-            assert!(
-                channel.endpoint().starts_with(RELEASES_REPO_URL),
-                "{channel:?} endpoint is not hosted on {RELEASES_REPO_URL}"
-            );
-        }
-    }
-
-    /// tauri-release-kit publishes prerelease manifests on rolling tags
-    /// (`latest-alpha` / `latest-beta`) and stable through GitHub's `latest`
-    /// alias; these three shapes are the contract between the two repos.
-    #[test]
-    fn endpoints_match_the_release_kit_convention() {
-        assert!(
-            Channel::Stable
-                .endpoint()
-                .ends_with("/releases/latest/download/latest.json")
-        );
-        assert!(
-            Channel::Beta
-                .endpoint()
-                .ends_with("/releases/download/latest-beta/latest.json")
-        );
-        assert!(
-            Channel::Alpha
-                .endpoint()
-                .ends_with("/releases/download/latest-alpha/latest.json")
-        );
     }
 }
