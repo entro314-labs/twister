@@ -120,7 +120,7 @@ jobs:
     # SHA256SUMS + SBOM + build provenance, asset names read from the release,
     # installer-specific updater entries. Twister still offers self-update
     # only to AppImage on Linux (update::install_support).
-    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
+    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@335db2d9a9fadab6ee8b552cc5006321d855b5de
     permissions:
       contents: write
       pull-requests: write
@@ -161,7 +161,7 @@ jobs:
   arch-repo:
     needs: release
     if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
-    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
+    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@335db2d9a9fadab6ee8b552cc5006321d855b5de
     permissions:
       contents: read
     with:
