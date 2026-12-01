@@ -6,6 +6,10 @@ All notable changes to Twister are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
+First published release (GitHub releases on entro314-labs/twister-releases).
+
 ### Added
 
 - **Bluesky, Threads and Instagram.** Each tab belongs to one network; a
