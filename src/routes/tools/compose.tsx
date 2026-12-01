@@ -221,7 +221,7 @@ function ComposeScreen() {
             onClick={() => {
               void run(async () => {
                 const date = new Date(when)
-                if (Number.isNaN(date.getTime())) throw new Error('That is not a time.')
+                if (Number.isNaN(date.getTime())) throw new TypeError('That is not a time.')
                 await schedule.mutateAsync({ network, markdown, scheduledAt: date.toISOString() })
                 setMarkdown('')
               })

@@ -30,9 +30,10 @@ void listen<Content>('twister://tooltip', ({ payload }) => {
   kbd.textContent = payload.shortcut ?? ''
   kbd.hidden = !payload.shortcut
   tip.hidden = false
-  // Restart the entrance so a tooltip that moves between anchors still eases in.
+  // Restart the entrance so a tooltip that moves between anchors still eases in: reading the
+  // layout between removing and re-adding the class forces the reflow that restarts it.
   tip.classList.remove('tip-in')
-  void tip.offsetWidth
+  tip.getBoundingClientRect()
   tip.classList.add('tip-in')
 
   requestAnimationFrame(() => {

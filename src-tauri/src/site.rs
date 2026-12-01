@@ -248,10 +248,9 @@ impl Site {
             tabs: self
                 .tabs
                 .lock()
-                .map(|tabs| tabs.iter().map(|t| t.state.clone()).collect())
-                .unwrap_or_default(),
+                .map_or_default(|tabs| tabs.iter().map(|t| t.state.clone()).collect()),
             active: self.active.load(Ordering::Relaxed),
-            handles: self.handles.lock().map(|h| h.clone()).unwrap_or_default(),
+            handles: self.handles.lock().map_or_default(|h| h.clone()),
         }
     }
 }
@@ -729,8 +728,7 @@ fn tab_ids(app: &AppHandle) -> Vec<u32> {
         .site
         .tabs
         .lock()
-        .map(|tabs| tabs.iter().map(|t| t.state.id).collect())
-        .unwrap_or_default()
+        .map_or_default(|tabs| tabs.iter().map(|t| t.state.id).collect())
 }
 
 pub fn active_id(app: &AppHandle) -> Option<u32> {
@@ -971,8 +969,7 @@ pub fn layout(app: &AppHandle) -> Result<()> {
         .site
         .insets
         .lock()
-        .map(|insets| *insets)
-        .unwrap_or_default();
+        .map_or_default(|insets| *insets);
     let scale = window.scale_factor()?;
     let size: LogicalSize<f64> = window.inner_size()?.to_logical(scale);
     let (position, bounds) = bounds_for(insets, size);
@@ -1084,8 +1081,7 @@ pub fn fit_window(app: &AppHandle) -> Result<()> {
         .site
         .insets
         .lock()
-        .map(|insets| *insets)
-        .unwrap_or_default();
+        .map_or_default(|insets| *insets);
     let min_width = (insets.left + content + insets.right).max(crate::MIN_SIZE.0);
     window.set_min_size(Some(LogicalSize::new(min_width, crate::MIN_SIZE.1)))?;
     let scale = window.scale_factor()?;

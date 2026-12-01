@@ -461,8 +461,7 @@ fn reach(app: &AppHandle, job: &Job, page: Option<&str>) -> Result<u32> {
     let current_path = || {
         site::tab_snapshot(app, tab)
             .and_then(|state| url::Url::parse(&state.url).ok())
-            .map(|url| url.path().trim_end_matches('/').to_string())
-            .unwrap_or_default()
+            .map_or_default(|url| url.path().trim_end_matches('/').to_string())
     };
     let wanted = page.trim_end_matches('/').to_string();
     let before = current_path();
