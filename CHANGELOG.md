@@ -6,6 +6,12 @@ All notable changes to Twister are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-01
+
+### Changed
+
+- Built with Rust 1.100.1 and Tauri 2.13, with the latest frontend and Rust dependencies (rusqlite 0.43).
+
 ## [0.2.0] - 2026-12-01
 
 First published release (GitHub releases on entro314-labs/twister-releases).
