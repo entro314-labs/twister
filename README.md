@@ -14,19 +14,19 @@ Each network is treated on its own terms, and the terms are in one file,
 `src-tauri/site/<network>/`. Adding one is a variant there, its scripts, and
 a row in the shell's table.
 
-| | X | Bluesky | Threads | Instagram |
-| --- | --- | --- | --- | --- |
-| Tabs, sidebar, shortcuts | yes | yes | yes | yes |
-| The store (people, posts) | yes | yes | yes | yes |
-| Scan a page to its end | yes | yes | yes | yes |
-| Download button | yes | photos, and the HLS playlist for video | yes | yes |
-| Follow, unfollow, delete | yes | yes, lower caps, unverified live | refused | refused |
-| Write: post now, schedule | yes, threads | one post at a time | refused | refused |
-| The niceties and the look | all of them | navigation, font, text size, avatars, smooth scrolling | font, smooth scrolling | font, smooth scrolling |
+|                           | X            | Bluesky                                                | Threads                | Instagram              |
+| ------------------------- | ------------ | ------------------------------------------------------ | ---------------------- | ---------------------- |
+| Tabs, sidebar, shortcuts  | yes          | yes                                                    | yes                    | yes                    |
+| The store (people, posts) | yes          | yes                                                    | yes                    | yes                    |
+| Scan a page to its end    | yes          | yes                                                    | yes                    | yes                    |
+| Download button           | yes          | photos, and the HLS playlist for video                 | yes                    | yes                    |
+| Follow, unfollow, delete  | yes          | yes, lower caps, unverified live                       | refused                | refused                |
+| Write: post now, schedule | yes, threads | one post at a time                                     | refused                | refused                |
+| The niceties and the look | all of them  | navigation, font, text size, avatars, smooth scrolling | font, smooth scrolling | font, smooth scrolling |
 
 Threads and Instagram are Meta's web stack — generated class names, no test
 ids, and automation detection that treats a clicked-for-you follow as a reason
-to lock an account — so Twister only *watches* them: it records what the page
+to lock an account — so Twister only _watches_ them: it records what the page
 loads, scans, exports and downloads, and refuses to follow, delete or post.
 Their composers are modals Twister cannot open by URL, so the Write panel and
 ⌘N say so. Bluesky's web app is a single-page React app with stable test ids,
@@ -46,21 +46,21 @@ Twister frames it. Nothing you read or write passes through Twister.
 What that saves, from X's own card (read off docs.x.com on 2026-09-10; it has
 moved twice this year):
 
-| What a classic client did          | X's card                    | Price              |
-| ---------------------------------- | --------------------------- | ------------------ |
-| Refresh the home timeline          | Posts: Read                 | $0.005 a post      |
-| Open a post and its replies        | Posts: Read                 | $0.005 a post      |
-| Open a profile                     | User: Read                  | $0.010 a profile   |
-| Someone else's followers/following | Following/Followers: Read   | $0.010 a person    |
-| Search                             | Posts: Read                 | $0.005 a post      |
-| Mentions, your own posts, bookmarks| Owned read                  | $0.001 a resource  |
-| Read direct messages               | DM Event: Read              | $0.010 a message   |
-| Send a direct message              | DM Interaction: Create      | $0.015 a message   |
-| Post or reply                      | Post: Create                | $0.015 a post      |
-| Post with a link in it             | Post: Create (with URL)     | $0.200 a post      |
-| Bookmark                           | Bookmark                    | $0.005 a request   |
-| Like, quote, follow, unfollow      | Enterprise only since 2026-04-20 | —             |
-| Repost, delete                     | Not named on the card       | —                  |
+| What a classic client did           | X's card                         | Price             |
+| ----------------------------------- | -------------------------------- | ----------------- |
+| Refresh the home timeline           | Posts: Read                      | $0.005 a post     |
+| Open a post and its replies         | Posts: Read                      | $0.005 a post     |
+| Open a profile                      | User: Read                       | $0.010 a profile  |
+| Someone else's followers/following  | Following/Followers: Read        | $0.010 a person   |
+| Search                              | Posts: Read                      | $0.005 a post     |
+| Mentions, your own posts, bookmarks | Owned read                       | $0.001 a resource |
+| Read direct messages                | DM Event: Read                   | $0.010 a message  |
+| Send a direct message               | DM Interaction: Create           | $0.015 a message  |
+| Post or reply                       | Post: Create                     | $0.015 a post     |
+| Post with a link in it              | Post: Create (with URL)          | $0.200 a post     |
+| Bookmark                            | Bookmark                         | $0.005 a request  |
+| Like, quote, follow, unfollow       | Enterprise only since 2026-04-20 | —                 |
+| Repost, delete                      | Not named on the card            | —                 |
 
 Reads are billed per resource returned and deduplicated within one UTC day; a
 month is capped at three million post reads. An ordinary day of reading — a
@@ -96,13 +96,13 @@ what each thread would have cost. The numbers live in `src/lib/api-costs.ts`.
   network. Nothing is fetched on a site's behalf; nothing leaves the
   machine. Three panels open beside the island, each looking at one network
   at a time:
-  - *People* — filter by bio, source, follow-back status and follower counts;
+  - _People_ — filter by bio, source, follow-back status and follower counts;
     export CSV, JSON or Markdown; scan a list page to its end; follow or
     unfollow a selection on the page that holds them, one every few seconds,
     dry run by default, stopping at the first thing X refuses.
-  - *Posts* — the same for posts, bookmarks included; delete your own in
+  - _Posts_ — the same for posts, bookmarks included; delete your own in
     bulk through X's own menu, dry run by default.
-  - *Write* — Markdown in, a thread out, counted the network's way (X's
+  - _Write_ — Markdown in, a thread out, counted the network's way (X's
     weighted 280, Bluesky's 300 graphemes); post now through the site's own
     composer, or schedule it for while the app is open and signed in there.
 - **Downloads.** A button in each post's action bar saves its photos at full
@@ -114,44 +114,44 @@ what each thread would have cost. The numbers live in `src/lib/api-costs.ts`.
   handshake; `server/discover`) and the handshake revisions back to
   2024-11-05, whichever the host opens with.
 - **The niceties**, each a switch in Settings:
-  - *Following first* — opens the home timeline on Following, once per visit.
-  - *Hide promoted posts.*
-  - *Hide the right column* — trends, who to follow, premium upsells.
-  - *Trim X's navigation* — Grok, Premium, Jobs and the other non-timeline
+  - _Following first_ — opens the home timeline on Following, once per visit.
+  - _Hide promoted posts._
+  - _Hide the right column_ — trends, who to follow, premium upsells.
+  - _Trim X's navigation_ — Grok, Premium, Jobs and the other non-timeline
     entries.
-  - *Hide view counts.*
-  - *Hide X's navigation entirely* — Twister's sidebar carries the same
+  - _Hide view counts._
+  - _Hide X's navigation entirely_ — Twister's sidebar carries the same
     destinations.
-  - *Hide the floating drawers* — the Grok and Messages panels in the corner.
-  - *Twitter* — one switch: the blue bird in place of the X mark, the classic
+  - _Hide the floating drawers_ — the Grok and Messages panels in the corner.
+  - _Twitter_ — one switch: the blue bird in place of the X mark, the classic
     blue on Post and Follow, and posts called tweets again in X's own
     controls and titles (English only).
-  - *Fit the timeline* — X's 600px column grows to fill the island, and the
+  - _Fit the timeline_ — X's 600px column grows to fill the island, and the
     window is kept wide enough for X's layout, right column included when it
     shows.
-  - *Smooth scrolling*, and a font of your choosing for X's text.
+  - _Smooth scrolling_, and a font of your choosing for X's text.
 - **The look**, for those who miss a classic client, each its own switch:
-  a text size; *Compact posts* (a 32px avatar, a quieter byline, the action
-  bar pulled up under the text); *Rounded-square avatars*; *Actions on hover* (the action bar shows
+  a text size; _Compact posts_ (a 32px avatar, a quieter byline, the action
+  bar pulled up under the text); _Rounded-square avatars_; _Actions on hover_ (the action bar shows
   for the pointer or the keyboard and stays out of the way otherwise);
-  *No counts on the action bar*; *Stars, not hearts* (a gold star for the
-  like button, and likes called favorites in X's controls); *A quieter
-  composer* (no audience chip, no who-can-reply line, no Grok, and a number
-  of characters left — from X's own count — in place of the ring); *No
-  composer in the timeline*; *Hide X's page headers* (the sticky title band —
+  _No counts on the action bar_; _Stars, not hearts_ (a gold star for the
+  like button, and likes called favorites in X's controls); _A quieter
+  composer_ (no audience chip, no who-can-reply line, no Grok, and a number
+  of characters left — from X's own count — in place of the ring); _No
+  composer in the timeline_; _Hide X's page headers_ (the sticky title band —
   Home and its two tabs, the back arrow on a post — while headers that carry
   tabs or a search field elsewhere stay, and so does the new-posts pill);
-  *Only posts in the timeline* (no "Who to follow", "Discover more", news or
+  _Only posts in the timeline_ (no "Who to follow", "Discover more", news or
   premium blocks on Home, profiles, lists and bookmarks; under a post,
-  "Discover more" and all after it); *Time on the right* of the byline;
-  *Media as thumbnails* (a 180px cropped strip in timelines, full size on
-  the post's page). A *System* button beside the font field sets the OS's
+  "Discover more" and all after it); _Time on the right_ of the byline;
+  _Media as thumbnails_ (a 180px cropped strip in timelines, full size on
+  the post's page). A _System_ button beside the font field sets the OS's
   own face.
-  - *Remember what X loads* and *Download button on posts*.
-  - *Dim* — X's retired blue-grey dark theme, painted over Lights out. Built
+  - _Remember what X loads_ and _Download button on posts_.
+  - _Dim_ — X's retired blue-grey dark theme, painted over Lights out. Built
     by reading X's own stylesheet for every rule that paints a Lights-out
     colour and shadowing it, so it needs no class names of X's.
-  - *Unread count on the Dock icon*, mirrored from the page title.
+  - _Unread count on the Dock icon_, mirrored from the page title.
 - **Your own scripts and styles.** Two folders in the app data directory,
   `scripts/` and `styles/`. Every `*.js` runs on every X page — X's alone,
   not the other networks' tabs or a sign-in provider's page — once the DOM is
@@ -288,10 +288,10 @@ export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
 
 Twister stores three small JSON files in your app data directory — preferences,
 window placement, open tabs — and one SQLite file, the store: the people and
-posts the sites loaded into your tabs, kept only when *Remember what X loads*
+posts the sites loaded into your tabs, kept only when _Remember what X loads_
 is on and cleared from Settings. Your sessions are cookies in the site views' own store,
 which Twister never reads. Sign out in Settings clears that store. The shell's
 content-security policy allows no outbound connections; the only thing that
 talks to X is X. The one call Twister itself makes is the update check — to
-github.com, once on launch unless you turn *Check on launch* off, and whenever
+github.com, once on launch unless you turn _Check on launch_ off, and whenever
 you ask. It sends nothing but the request.
