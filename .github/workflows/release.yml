@@ -51,6 +51,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The repo's checks, run against the tag before anything is built (they no longer run on push).
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+      pull-requests: read
+    secrets: inherit
+
   # Release gate. The kit's own pipeline runs only `cargo fmt` and `cargo
   # clippy`, so without this job a tag on a commit that is not the tip of a
   # green branch would publish signed, auto-updating binaries that never saw
@@ -103,7 +111,7 @@ jobs:
         run: pnpm tauri permission ls > /dev/null
 
   release:
-    needs: preflight
+    needs: [preflight, test]
     # Pinned to a reviewed commit, NOT @main: this workflow runs with
     # `contents: write` and the RELEASES_TOKEN secret, so a mutable external ref
     # would let any push to the kit's default branch publish releases here. Bump
@@ -112,7 +120,7 @@ jobs:
     # SHA256SUMS + SBOM + build provenance, asset names read from the release,
     # installer-specific updater entries. Twister still offers self-update
     # only to AppImage on Linux (update::install_support).
-    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@65268938beab436e35f621df935585bf80b7ad87
+    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     permissions:
       contents: write
       pull-requests: write
@@ -142,5 +150,34 @@ jobs:
       # (Twister_<version>_aarch64.dmg) and the .app name, so it must match
       # tauri.conf.json's productName exactly.
       product_name: 'Twister'
+      homebrew_tap: 'entro314-labs/homebrew-tap'
+      cask_desc: 'Desktop client for Twitter/X'
+      cask_homepage: 'https://github.com/entro314-labs/twister-releases'
       bundle_identifier: 'com.entro314.twister'
     secrets: inherit
+
+  # The [entro314] pacman repository (repo.entro314.com): stable releases only (a prerelease
+  # skips it with a notice). ARCH_REPO_TOKEN and LINUX_GPG_* are organization secrets.
+  arch-repo:
+    needs: release
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
+    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
+    permissions:
+      contents: read
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      releases_repo: 'entro314-labs/twister-releases'
+      pkgname: 'twister'
+      pkgdesc: 'Desktop client for Twitter/X'
+      url: 'https://github.com/entro314-labs/twister-releases'
+      license: 'MIT'
+      maintainer: 'Dominikos Pritis <hey@myroomie.gr>'
+      conflicts: 'twister-bin'
+      repo_name: 'entro314'
+      pages_repo: 'entro314-labs/pacman-repo'
+    secrets:
+      ARCH_REPO_TOKEN: ${{ secrets.ARCH_REPO_TOKEN }}
+      RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+      LINUX_GPG_PRIVATE_KEY: ${{ secrets.LINUX_GPG_PRIVATE_KEY }}
+      LINUX_GPG_PASSPHRASE: ${{ secrets.LINUX_GPG_PASSPHRASE }}
+      LINUX_GPG_KEY_ID: ${{ secrets.LINUX_GPG_KEY_ID }}
